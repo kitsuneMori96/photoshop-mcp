@@ -1,5 +1,5 @@
-import { query } from '@anthropic-ai/claude-agent-sdk';
 import type { ModelMessage } from 'ai';
+import { loadClaudeAccountQuery } from './claude-sdk.js';
 import type { ProviderAdapter } from '../providers/registry.js';
 import { buildMcpServerConfig } from './mcp-transport.js';
 import {
@@ -36,6 +36,7 @@ export async function* runChatViaClaudeAccount(
   opts.abortSignal.addEventListener('abort', onAbort);
 
   const prompt = buildPromptWithHistory(opts.history, opts.prompt);
+  const query = await loadClaudeAccountQuery();
   const q = query({
     prompt,
     options: {

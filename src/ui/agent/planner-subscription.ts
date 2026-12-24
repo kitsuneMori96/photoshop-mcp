@@ -1,4 +1,4 @@
-import { query } from '@anthropic-ai/claude-agent-sdk';
+import { loadClaudeAccountQuery } from './claude-sdk.js';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -119,6 +119,7 @@ export class SubscriptionPlanner implements Planner {
     abortSignal.addEventListener('abort', onAbort);
 
     const mcpCfg = buildPlannerMcpServerConfig(planOutPath);
+    const query = await loadClaudeAccountQuery();
     const q = query({
       prompt,
       options: {
